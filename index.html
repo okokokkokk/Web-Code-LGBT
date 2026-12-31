@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PTIT C/C++ Mock Exam Hub v7 – Nguyễn Khánh Hưng</title>
+  <style>
+    :root {
+      --bg: #070c18; --surface: #0e1628; --card: #131f36; --card-2: #1b2a47;
+      --border: #2a3e63; --text: #f1f5f9; --muted: #94a3b8;
+      --green: #22c55e; --blue: #3b82f6; --cyan: #06b6d4; --red: #ef4444; --purple: #8b5cf6;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 15% 0%, #17294d 0%, var(--bg) 52%);
+      color: var(--text); min-height: 100vh;
+    }
+    /* Navbar */
+    .navbar {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+      padding: 12px 24px; background: rgba(10, 16, 30, 0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo-box {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      display: grid; place-items: center; font-weight: 900; color: #04101f; font-size: 15px;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .nav-links a, .nav-links button {
+      text-decoration: none; color: var(--muted); font-size: 13.5px; font-weight: 600;
+      padding: 7px 12px; border-radius: 8px; border: 1px solid transparent; background: transparent; cursor: pointer;
+    }
+    .nav-links a:hover, .nav-links button:hover { color: var(--text); background: var(--card); border-color: var(--border); }
+    .pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px;
+      border-radius: 999px; font-size: 12.5px; background: var(--card); border: 1px solid var(--border);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; }
+    .dot.ok { background: var(--green); }
+
+    .container { max-width: 1360px; margin: 0 auto; padding: 24px; }
+    /* Hero */
+    .hero {
+      display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: center;
+      background: linear-gradient(135deg, rgba(59,130,246,0.16), rgba(6,182,212,0.08));
+      border: 1px solid var(--border); border-radius: 20px; padding: 28px; margin-bottom: 24px;
+    }
+    @media (max-width: 920px) { .hero { grid-template-columns: 1fr; } }
+    .hero h1 { margin: 8px 0 10px; font-size: 30px; line-height: 1.2; }
+    .hero p { margin: 0 0 16px; color: var(--muted); line-height: 1.65; font-size: 14.5px; }
+    .author-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+    }
+    .author-tag { font-size: 11.5px; font-weight: 700; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.6px; }
+    .author-name { font-size: 20px; font-weight: 800; margin: 6px 0; }
+    .author-meta { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 26px; }
+    .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .stat-label { font-size: 12px; color: var(--muted); }
+    .stat-val { font-size: 26px; font-weight: 800; margin-top: 4px; }
+
+    .section-title { font-size: 21px; font-weight: 800; margin: 28px 0 14px; display: flex; align-items: center; gap: 10px; }
+    .exams-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .exam-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: rgba(59,130,246,0.18); color: #93c5fd; }
+    .exam-card h3 { margin: 0; font-size: 18px; }
+    .exam-card p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+    .exam-footer { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); }
+
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .guide-step { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .step-num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--blue); font-weight: 800; font-size: 13px; margin-bottom: 10px; }
+    .guide-step h4 { margin: 0 0 6px; font-size: 15px; }
+    .guide-step p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+
+    button, select {
+      border-radius: 9px; border: 1px solid var(--border); background: var(--card-2);
+      color: var(--text); padding: 8px 13px; font-size: 13px; cursor: pointer;
+    }
+    .btn-green { background: var(--green); color: #052e16; font-weight: 700; border: none; }
+    .btn-blue { background: var(--blue); color: #fff; font-weight: 700; border: none; }
+    .btn-purple { background: var(--purple); color: #fff; font-weight: 700; border: none; }
+
+    /* Workspace */
+    .workspace { display: grid; grid-template-columns: 470px 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 1024px) { .workspace { grid-template-columns: 1fr; } }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .prob-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .prob-tab { padding: 8px 12px; border-radius: 9px; font-size: 13px; background: var(--surface); border: 1px solid var(--border); }
+    .prob-tab.active { background: var(--blue); border-color: var(--blue); font-weight: 700; }
+    .problem-box { max-height: 410px; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; font-size: 13.5px; line-height: 1.6; }
+    .problem-box pre { background: #070b14; border: 1px solid var(--border); border-radius: 8px; padding: 10px; overflow-x: auto; font-size: 12.5px; }
+    .sticky-toolbar {
+      position: sticky; top: 68px; z-index: 15; background: rgba(19, 31, 54, 0.96); backdrop-filter: blur(8px);
+      border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+    }
+    .editor-wrap { display: flex; background: #070b14; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .line-nums { padding: 14px 10px; text-align: right; user-select: none; color: #475569; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.55; background: #0b1120; min-width: 52px; }
+    textarea.editor { flex: 1; border: none; outline: none; resize: vertical; min-height: 500px; background: transparent; color: #f8fafc; padding: 14px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13.5px; line-height: 1.55; }
+    .score-big { font-size: 21px; font-weight: 800; color: var(--green); margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+    .test-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; margin-top: 12px; }
+    .test-box { background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 8px; font-size: 12px; }
+    .st-AC { color: var(--green); font-weight: 700; }
+    .st-WA, .st-RE, .st-TLE, .st-CE { color: var(--red); font-weight: 700; }
+    .timer-box { font-weight: 800; font-variant-numeric: tabular-nums; padding: 6px 12px; border-radius: 9px; background: var(--surface); border: 1px solid var(--border); }
+    footer { margin-top: 40px; padding: 22px 24px; border-top: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 13px; text-align: center; }
+    .hidden { display: none; }
+    pre.ce { background: #2b0d14; color: #fecdd3; padding: 12px; border-radius: 10px; overflow-x: auto; font-size: 12px; }
+    .prob-head {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .prob-kicker {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+    .prob-title {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.35;
+      color: var(--text);
+    }
+    .prob-meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+    .prob-desc {
+      margin: 0 0 14px;
+      color: #e2e8f0;
+      line-height: 1.65;
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .spec-card {
+      background: #0a101f;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .spec-card h4 {
+      margin: 0 0 6px;
+      font-size: 12px;
+      color: #93c5fd;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .spec-card p, .spec-card ul {
+      margin: 0;
+      font-size: 13.5px;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+    .spec-card ul { padding-left: 18px; }
+    .spec-card li { margin-bottom: 5px; }
+    .io-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .io-box {
+      background: #070b14;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .io-label {
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #131f36;
+      color: var(--cyan);
+      border-bottom: 1px solid var(--border);
+    }
+    .io-box pre {
+      margin: 0;
+      padding: 12px;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      white-space: pre-wrap;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .note-box {
+      background: rgba(59,130,246,0.08);
+      border-left: 3px solid var(--blue);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+    .note-box ul { margin: 6px 0 0; padding-left: 18px; }
+    .note-box li { margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="brand">
+      <div class="logo-box">PTIT</div>
+      <div>
+        <div style="font-weight:800;font-size:15.5px;" id="navTitle">PTIT C/C++ Mock Exam Hub</div>
+        <div style="font-size:11.5px;color:var(--muted);" id="navSub">Hệ thống thi thử &amp; chấm tự động 20 test/bài</div>
+      </div>
+    </div>
+    <div class="nav-links" id="homeNav">
+      <a href="#gioi-thieu">Giới thiệu</a>
+      <a href="#de-thi">Đề thi thử</a>
+      <a href="#huong-dan">Hướng dẫn</a>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+      <button id="backHomeBtn" class="hidden" onclick="showHome()">← Trang chủ</button>
+      <div class="pill"><span id="engineDot" class="dot"></span><span id="engineText">Kiểm tra Local Judge...</span></div>
+      <div id="timerWrap" class="timer-box hidden">
+        <span id="timerText">60:00</span>
+        <button id="pauseBtn" style="padding:3px 8px;font-size:11.5px;margin-left:6px;" onclick="togglePause()">Tạm dừng</button>
+      </div>
+      <button id="gradeAllBtn" class="btn-purple hidden" onclick="gradeAll()">Chấm tất cả 5 bài</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section id="homeView">
+      <div class="hero" id="gioi-thieu">
+        <div>
+          <span class="badge">INT11117 • Offline Auto Judge v4</span>
+          <h1>Luyện thi lập trình C/C++ chuẩn PTIT — Chấm tự động 20 test/bài</h1>
+          <p>
+            Nền tảng thi thử cuối kỳ giúp sinh viên làm quen áp lực thời gian, nộp code trực tiếp hoặc tải file <code>.c/.cpp</code>,
+            biên dịch bằng <code>gcc/g++</code> cục bộ và nhận điểm tức thì mà không lo lỗi mạng hay API.
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="#de-thi"><button class="btn-blue">Xem danh sách đề thi</button></a>
+            <a href="#huong-dan"><button>Cách sử dụng</button></a>
+          </div>
+        </div>
+        <div class="author-card">
+          <div class="author-tag">Người xây dựng &amp; phụ trách</div>
+          <div class="author-name">Nguyễn Khánh Hưng</div>
+          <div class="author-meta">
+            • Khóa: <b>D26</b> • Lớp: <b>D26CQCN05-B</b><br/>
+            • Ngành: <b>Công nghệ thông tin (CNTT)</b><br/>
+            • Học viện Công nghệ Bưu chính Viễn thông (PTIT)<br/>
+            • Bộ đề: 3 đề thi thử × 5 bài × 20 test case/bài
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-label">Số đề thi thử</div><div class="stat-val">3 Đề</div></div>
+        <div class="stat-card"><div class="stat-label">Tổng test mỗi bài</div><div class="stat-val">20 Test</div></div>
+        <div class="stat-card"><div class="stat-label">Đã có điểm</div><div class="stat-val" id="statDone">0 / 3</div></div>
+        <div class="stat-card"><div class="stat-label">Điểm cao nhất</div><div class="stat-val" id="statBest">0.00 / 10.00</div></div>
+      </div>
+
+      <h2 class="section-title" id="de-thi">Danh sách đề thi thử</h2>
+      <div class="exams-grid" id="examsGrid"></div>
+
+      <h2 class="section-title" id="huong-dan">Hướng dẫn sử dụng nhanh</h2>
+      <div class="guide-grid">
+        <div class="guide-step">
+          <div class="step-num">1</div>
+          <h4>Vào trang web</h4>
+          <p>Mở trang web lên và chuẩn bị <b>chanbomayde</b>.</p>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">2</div>
+          <h4>Chọn đề &amp; thời gian</h4>
+          <p>Chọn thời gian (30/45/60/90 phút hoặc Không giới hạn) trên thẻ đề rồi nhấn <b>Bắt đầu làm bài</b>.</p>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">3</div>
+          <h4>Code hoặc tải file</h4>
+          <p>Viết trực tiếp trên trình soạn thảo hoặc nhấn <b>Tải file (.c/.cpp)</b>. Thanh công cụ luôn bám theo khi cuộn.</p>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">4</div>
+          <h4>Nộp bài &amp; xem điểm</h4>
+          <p>Nhấn <b>Nộp bài &amp; Chấm tự động</b> (hoặc <b>Chấm tất cả 5 bài</b>). Có 1 test sai sẽ báo thẳng <b>WA</b>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="examView" class="workspace hidden">
+      <div class="panel">
+        <div class="prob-tabs" id="probTabs"></div>
+        <div class="problem-box" id="probContent"></div>
+        <div class="score-big" id="examTotalScore">Tổng điểm: 0.00 / 10.00</div>
+        <table>
+          <thead><tr><th>Bài</th><th>Trạng thái</th><th>Điểm</th></tr></thead>
+          <tbody id="scoreRows"></tbody>
+        </table>
+        <div id="testDetails"></div>
+      </div>
+
+      <div class="panel">
+        <div class="sticky-toolbar">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <select id="langSelect" onchange="updateFileName()">
+              <option value="c">C (GCC -O2 -std=c11)</option>
+              <option value="cpp">C++ (G++ -O2 -std=c++17)</option>
+            </select>
+            <span id="fileName" style="color:var(--muted);font-size:13px;">b1.c</span>
+            <input type="file" id="fileInput" accept=".c,.cpp,.cc,.cxx,.txt" style="display:none;" onchange="handleFileUpload(event)" />
+            <button onclick="document.getElementById('fileInput').click()">Tải file (.c/.cpp)</button>
+            <button onclick="resetCode()">Code mẫu</button>
+          </div>
+          <button id="submitBtn" class="btn-green" onclick="gradeCurrent()">Nộp bài &amp; Chấm tự động</button>
+        </div>
+        <div class="editor-wrap">
+          <div class="line-nums" id="lineNums">1</div>
+          <textarea id="codeEditor" class="editor" spellcheck="false" oninput="syncEditor()" onscroll="syncScroll()"></textarea>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    PTIT C/C++ Mock Exam Hub v7 • Xây dựng bởi <b>Nguyễn Khánh Hưng</b> (D26CQCN05-B – CNTT)
+  </footer>
+
+  <script>
+    const JUDGE_URL = "http://127.0.0.1:8765";
+    const EXAMS = [
+      { id: "exam_01", badge: "INT11117 • Chuẩn PTIT", title: "Đề thi thử cuối kỳ – Đề số 01", desc: "5 bài lập trình C/C++ (20 test/bài): Số nguyên tố, Max/Min & đếm Max, Đường chéo ma trận, Xâu ký tự, Struct Sinh viên.", defaultMin: 60 },
+      { id: "exam_02", badge: "Đề số 02 • Ôn tập", title: "Đề thi thử cuối kỳ – Đề số 02", desc: "Bộ 20 test/bài tập trung test biên, mảng nhiều chiều, xử lý khoảng trắng và struct.", defaultMin: 45 },
+      { id: "exam_03", badge: "Đề số 03 • Nâng cao", title: "Đề thi thử cuối kỳ – Đề số 03", desc: "Kiểm tra hiệu năng, độ chính xác số thực và định dạng xuất chuẩn trên 20 test/bài.", defaultMin: 90 }
+    ];
+
+    const EXAM_PROBLEMS = {
+      exam_01: [
+        {
+          id: "b1", name: "B1", max: 2.0,
+          body: `<div class="prob-head">
+            <div class="prob-kicker">Đề 01 • Chuẩn PTIT • Bài 1</div>
+            <h3 class="prob-title">Đếm số nguyên tố trong đoạn [1, N]</h3>
+            <div class="prob-meta-badges">
+              <span class="meta-chip">2.0 điểm</span>
+              <span class="meta-chip">Time limit: 1.0s</span>
+              <span class="meta-chip">Memory: 256MB</span>
+            </div>
+          </div>
+          <p class="prob-desc">Cho số nguyên dương N. Hãy đếm số lượng số nguyên tố nằm trong đoạn từ 1 đến N (bao gồm cả hai đầu mút).</p>
+          <div class="spec-grid">
+            <div class="spec-card"><h4>Input</h4><p>Một dòng duy nhất chứa số nguyên dương N.</p></div>
+            <div class="spec-card"><h4>Output</h4><p>Một số nguyên duy nhất là số lượng số nguyên tố trong [1, N].</p></div>
+          </div>
+          <div class="spec-card"><h4>Ràng buộc &amp; Giới hạn</h4><ul><li>1 ≤ N ≤ 10<sup>6</sup>.</li></ul></div>
+          <div class="io-grid">
+            <div class="io-box"><div class="io-label">Ví dụ Input</div><pre>10</pre></div>
+            <div class="io-box"><div class="io-label">Ví dụ Output</div><pre>4</pre></div>
+          </div>`
+        },
+        {
+          id: "b2", name: "B2", max: 2.0,
+          body: `<div class="prob-head">
+            <div class="prob-kicker">Đề 01 • Chuẩn PTIT • Bài 2</div>
+            <h3 class="prob-title">Giá trị lớn nhất, nhỏ nhất và số lần đạt Max</h3>
+            <div class="prob-meta-badges">
+              <span class="meta-chip">2.0 điểm</span>
+              <span class="meta-chip">Time limit: 1.0s</span>
+              <span class="meta-chip">Memory: 256MB</span>
+            </div>
+          </div>
+          <p class="prob-desc">Cho mảng một chiều A gồm N số nguyên. Tìm giá trị lớn nhất, giá trị nhỏ nhất và số lần xuất hiện của giá trị lớn nhất trong mảng.</p>
+          <div class="spec-grid">
+            <div class="spec-card"><h4>Input</h4><p>Dòng 1 chứa N. Dòng 2 chứa N số nguyên A<sub>1</sub>, A<sub>2</sub>, ..., A<sub>N</sub>.</p></div>
+            <div class="spec-card"><h4>Output</h4><p>Một dòng gồm 3 số cách nhau bởi dấu cách: Max Min CountMax.</p></div>
+          </div>
+          <div class="spec-card"><h4>Ràng buộc &amp; Giới hạn</h4><ul><li>1 ≤ N ≤ 10<sup>5</sup>.</li><li>-10<sup>9</sup> ≤ A<sub>i</sub> ≤ 10<sup>9</sup>.</li></ul></div>
+          <div class="io-grid">
+            <div class="io-box"><div class="io-label">Ví dụ Input</div><pre>6\\n2 8 3 8 1 5</pre></div>
+            <div class="io-box"><div class="io-label">Ví dụ Output</div><pre>8 1 2</pre></div>
+          </div>`
+        },
+        {
+          id: "b3", name: "B3", max: 2.0,
+          body: `<div class="prob-head">
+            <div class="prob-kicker">Đề 01 • Chuẩn PTIT • Bài 3</div>
+            <h3 class="prob-title">Tổng đường chéo chính và đường chéo phụ</h3>
+            <div class="prob-meta-badges">
+              <span class="meta-chip">2.0 điểm</span>
+              <span class="meta-chip">Time limit: 1.0s</span>
+              <span class="meta-chip">Memory: 256MB</span>
+            </div>
+          </div>
+          <p class="prob-desc">Cho ma trận vuông cấp N. Tính tổng các phần tử trên đường chéo chính và đường chéo phụ.</p>
+          <div class="spec-grid">
+            <div class="spec-card"><h4>Input</h4><p>Dòng 1 chứa N. N dòng tiếp theo, mỗi dòng chứa N số nguyên.</p></div>
+            <div class="spec-card"><h4>Output</h4><p>Một dòng gồm 2 số nguyên: tổng đường chéo chính và tổng đường chéo phụ.</p></div>
+          </div>
+          <div class="spec-card"><h4>Ràng buộc &amp; Giới hạn</h4><ul><li>1 ≤ N ≤ 100.</li><li>-10<sup>5</sup> ≤ A<sub>i,j</sub> ≤ 10<sup>5</sup>.</li></ul></div>
+          <div class="io-grid">
+            <div class="io-box"><div class="io-label">Ví dụ Input</div><pre>3\\n1 2 3\\n4 5 6\\n7 8 9</pre></div>
+            <div class="io-box"><div class="io-label">Ví dụ Output</div><pre>15 15</pre></div>
+          </div>`
+        },
+        {
+          id: "b4", name: "B4", max: 2.0,
+          body: `<div class="prob-head">
+            <div class="prob-kicker">Đề 01 • Chuẩn PTIT • Bài 4</div>
+            <h3 class="prob-title">Đếm chữ cái, chữ số và số từ</h3>
+            <div class="prob-meta-badges">
+              <span class="meta-chip">2.0 điểm</span>
+              <span class="meta-chip">Time limit: 1.0s</span>
+              <span class="meta-chip">Memory: 256MB</span>
+            </div>
+          </div>
+          <p class="prob-desc">Cho xâu ký tự S. Đếm số chữ cái, số chữ số và số từ (các nhóm ký tự liên tiếp phân tách bởi dấu cách).</p>
+          <div class="spec-grid">
+            <div class="spec-card"><h4>Input</h4><p>Một dòng duy nhất chứa xâu S.</p></div>
+            <div class="spec-card"><h4>Output</h4><p>Một dòng gồm 3 số nguyên: số chữ cái, số chữ số, số từ.</p></div>
+          </div>
+          <div class="spec-card"><h4>Ràng buộc &amp; Giới hạn</h4><ul><li>Độ dài S ≤ 10<sup>5</sup>.</li></ul></div>
+          <div class="io-grid">
+            <div class="io-box"><div class="io-label">Ví dụ Input</div><pre>Hello C 2026 World</pre></div>
+            <div class="io-box"><div class="io-label">Ví dụ Output</div><pre>11 4 4</pre></div>
+          </div>`
+        },
+        {
+          id: "b5", name: "B5", max: 2.0,
+          body: `<div class="prob-head">
+            <div class="prob-kicker">Đề 01 • Chuẩn PTIT • Bài 5</div>
+            <h3 class="prob-title">Danh sách sinh viên giỏi và thủ khoa</h3>
+            <div class="prob-meta-badges">
+              <span class="meta-chip">2.0 điểm</span>
+              <span class="meta-chip">Time limit: 1.0s</span>
+              <span class="meta-chip">Memory: 256MB</span>
+            </div>
+          </div>
+          <p class="prob-desc">Cho danh sách N sinh viên gồm Mã SV, Họ tên, Điểm TB. In danh sách sinh viên có điểm TB ≥ 8.0 và thông tin của 1 sinh viên (Ưu tiên theo mã sinh viên thấp hơn) có điểm cao nhất.</p>
+          <div class="spec-grid">
+            <div class="spec-card"><h4>Input</h4><p>Dòng 1 chứa N. Mỗi sinh viên gồm 3 dòng: Mã SV, Họ tên, Điểm TB.</p></div>
+            <div class="spec-card"><h4>Output</h4><p>Khối 1: <code>DANH SACH SINH VIEN GIOI:</code> kèm các dòng <code>Ma Ten Diem_2_so_le</code>. Dòng trống. Khối 2: <code>SINH VIEN DIEM CAO NHAT:</code> kèm 1 dòng thông tin.</p></div>
+          </div>
+          <div class="spec-card"><h4>Ràng buộc &amp; Giới hạn</h4><ul><li>1 ≤ N ≤ 1000.</li><li>0.0 ≤ Điểm TB ≤ 10.0.</li></ul></div>
+          <div class="io-grid">
+            <div class="io-box"><div class="io-label">Ví dụ Input</div><pre>3\\nSV01\\nNguyen Van An\\n8.5\\nSV02\\nTran Thi Binh\\n7.2\\nSV03\\nLe Van Cuong\\n9.0</pre></div>
+            <div class="io-box"><div class="io-label">Ví dụ Output</div><pre>DANH SACH SINH VIEN GIOI:\\nSV01 Nguyen Van An 8.50\\nSV03 Le Van Cuong 9.00\\n\\nSINH VIEN DIEM CAO NHAT:\\nSV03 Le Van Cuong 9.00</pre></div>
+          </div>`
+        }
+      ],
+      exam_02: [
+        {
+          id: "b1", name: "B1", max: 2.0,
+          body: `<div class="prob-head">
+            <div class="prob-kicker">Đề 02 • Ôn tập • Bài 1</div>
+            <h3 class="prob-title">Đếm số chẵn và số lẻ trong mảng</h3>
+            <div class="prob-meta-badges">
+              <span class="meta-chip">2.0 điểm</span>
+              <span class="meta-chip">Time limit: 1.0s</span>
+              <span class="meta-chip">Memory: 256MB</span>
+            </div>
+          </div>
+          <p class="prob-desc">Cho mảng A gồm N số nguyên. Đếm số lượng phần tử chẵn và số lượng phần tử lẻ.</p>
+          <div class="spec-grid">
+            <div class="spec-card"><h4>Input</h4><p>Dòng 1 chứa N. Dòng 2 chứa N số nguyên.</p></div>
+            <div class="spec-card"><h4>Output</h4><p>Hai số nguyên cách nhau bởi dấu cách: số chẵn và số lẻ.</p></div>
+          </div>
+          <div class="spec-card"><h4>Ràng buộc &amp; Giới hạn</h4><ul><li>1 ≤ N ≤ 10<sup>5</sup>.</li><li>-10<sup>9</sup> ≤ A<sub>i</sub> ≤ 10<sup>9</sup>.</li></ul></div>
+          <div class="io-grid">
+            <div class="io-box"><div class="io-label">Ví dụ Input</div><pre>5\\n1 2 3 4 5</pre></div>
+            <div class="io-box"><div class="io-label">Ví dụ Output</div><pre>2 3</pre></div>
+          </div>`
+        },
+        {
+          id: "b2", name: "B2", max: 2.0,
+          body: `<div class="prob-head">
+            <div class="prob-kicker">Đề 02 • Ôn tập • Bài 2</div>
+            <h3 class="prob-title">Đếm và tính tổng các số chia hết cho 3</h3>
+            <div class="prob-meta-badges">
+              <span class="meta-chip">2.0 điểm</span>
+              <span class="meta-chip">Time limit: 1.0s</span>
+              <span class="meta-chip">Memory: 256MB</span>
+            </div>
+          </div>
+          <p class="prob-desc">Cho mảng A gồm N số nguyên. Đếm số phần tử chia hết cho 3 và tính tổng của chúng.</p>
+          <div class="spec-grid">
+            <div class="spec-card"><h4>Input</h4><p>Dòng 1 chứa N. Dòng 2 chứa N số nguyên.</p></div>
+            <div class="spec-card"><h4>Output</h4><p>Hai số nguyên: số lượng và tổng (nếu không có in <code>0 0</code>).</p></div>
+          </div>
+          <div class="spec-card"><h4>Ràng buộc &amp; Giới hạn</h4><ul><li>1 ≤ N ≤ 10<sup>5</sup>.</li><li>-10<sup>9</sup> ≤ A<sub>i</sub> ≤ 10<sup>9</sup>.</li></ul></div>
+          <div class="io-grid">
+            <div class="io-box"><div class="io-label">Ví dụ Input</div><pre>4\\n3 6 9 12</pre></div>
+            <div class="io-box"><div class="io-label">Ví dụ Output</div><pre>4 30</pre></div>
+          </div>`
+        },
+        {
+          id: "b3", name: "B3", max: 2.0,
+          body: `<div class="prob-head">
+            <div class="prob-kicker">Đề 02 • Ôn tập • Bài 3</div>
+            <h3 class="prob-title">Tổng từng hàng và từng cột của ma trận</h3>
+            <div class="prob-meta-badges">
+              <span class="meta-chip">2.0 điểm</span>
+              <span class="meta-chip">Time limit: 1.0s</span>
+              <span class="meta-chip">Memory: 256MB</span>
+            </div>
+          </div>
+          <p class="prob-desc">Cho ma trận kích thước R × C. Tính tổng từng hàng trên dòng 1 và tổng từng cột trên dòng 2.</p>
+          <div class="spec-grid">
+            <div class="spec-card"><h4>Input</h4><p>Dòng 1 chứa R và C. R dòng tiếp theo, mỗi dòng C số nguyên.</p></div>
+            <div class="spec-card"><h4>Output</h4><p>Dòng 1: R tổng hàng. Dòng 2: C tổng cột.</p></div>
+          </div>
+          <div class="spec-card"><h4>Ràng buộc &amp; Giới hạn</h4><ul><li>1 ≤ R, C ≤ 100.</li><li>-10<sup>4</sup> ≤ A<sub>i,j</sub> ≤ 10<sup>4</sup>.</li></ul></div>
+          <div class="io-grid">
+            <div class="io-box"><div class="io-label">Ví dụ Input</div><pre>2 3\\n1 2 3\\n4 5 6</pre></div>
+            <div class="io-box"><div class="io-label">Ví dụ Output</div><pre>6 15\\n5 7 9</pre></div>
+          </div>`
+        },
+        {
+          id: "b4", name: "B4", max: 2.0,
+          body: `<div class="prob-head">
+            <div class="prob-kicker">Đề 02 • Ôn tập • Bài 4</div>
+            <h3 class="prob-title">Chuẩn hóa họ tên</h3>
+            <div class="prob-meta-badges">
+              <span class="meta-chip">2.0 điểm</span>
+              <span class="meta-chip">Time limit: 1.0s</span>
+              <span class="meta-chip">Memory: 256MB</span>
+            </div>
+          </div>
+          <p class="prob-desc">Cho xâu họ tên S. Chuẩn hóa bằng cách loại bỏ khoảng trắng thừa, viết hoa chữ cái đầu mỗi từ và viết thường các chữ cái còn lại.</p>
+          <div class="spec-grid">
+            <div class="spec-card"><h4>Input</h4><p>Một dòng duy nhất chứa xâu S.</p></div>
+            <div class="spec-card"><h4>Output</h4><p>Xâu họ tên đã chuẩn hóa.</p></div>
+          </div>
+          <div class="spec-card"><h4>Ràng buộc &amp; Giới hạn</h4><ul><li>Độ dài S ≤ 10<sup>4</sup>.</li></ul></div>
+          <div class="io-grid">
+            <div class="io-box"><div class="io-label">Ví dụ Input</div><pre>   nguYen   KhANH   hUng  </pre></div>
+            <div class="io-box"><div class="io-label">Ví dụ Output</div><pre>Nguyen Khanh Hung</pre></div>
+          </div>`
+        },
+        {
+          id: "b5", name: "B5", max: 2.0,
+          body: `<div class="prob-head">
+            <div class="prob-kicker">Đề 02 • Ôn tập • Bài 5</div>
+            <h3 class="prob-title">Sắp xếp danh sách sinh viên giảm dần</h3>
+            <div class="prob-meta-badges">
+              <span class="meta-chip">2.0 điểm</span>
+              <span class="meta-chip">Time limit: 1.0s</span>
+              <span class="meta-chip">Memory: 256MB</span>
+            </div>
+          </div>
+          <p class="prob-desc">Cho danh sách N sinh viên gồm Mã SV, Họ tên, Điểm TB. Sắp xếp giảm dần theo Điểm TB; nếu bằng điểm thì sắp xếp tăng dần theo Mã SV.</p>
+          <div class="spec-grid">
+            <div class="spec-card"><h4>Input</h4><p>Dòng 1 chứa N. Mỗi sinh viên gồm 3 dòng: Mã SV, Họ tên, Điểm TB.</p></div>
+            <div class="spec-card"><h4>Output</h4><p>N dòng theo định dạng <code>Ma Ten Diem_2_so_le</code>.</p></div>
+          </div>
+          <div class="spec-card"><h4>Ràng buộc &amp; Giới hạn</h4><ul><li>1 ≤ N ≤ 1000.</li><li>0.0 ≤ Điểm TB ≤ 10.0.</li></ul></div>
+          <div class="io-grid">
+            <div class="io-box"><div class="io-label">Ví dụ Input</div><pre>2\\nSV02\\nTran Thi Binh\\n9.0\\nSV01\\nNguyen Van An\\n8.5</pre></div>
+            <div class="io-box"><div class="io-label">Ví dụ Output</div><pre>SV02 Tran Thi Binh 9.00\\nSV01 Nguyen Van An 8.50</pre></div>
+          </div>`
+        }
+      ],
+      exam_03: [
+        {
+          id: "b1", name: "B1", max: 2.0,
+          body: `<div class="prob-head">
+            <div class="prob-kicker">Đề 03 • Nâng cao • Bài 1</div>
+            <h3 class="prob-title">Ước số nguyên tố lớn nhất</h3>
+            <div class="prob-meta-badges">
+              <span class="meta-chip">2.0 điểm</span>
+              <span class="meta-chip">Time limit: 1.0s</span>
+              <span class="meta-chip">Memory: 256MB</span>
+            </div>
+          </div>
+          <p class="prob-desc">Cho số nguyên N. Tìm ước số nguyên tố lớn nhất của N. Nếu |N| &lt; 2 thì in ra -1.</p>
+          <div class="spec-grid">
+            <div class="spec-card"><h4>Input</h4><p>Một dòng duy nhất chứa số nguyên N.</p></div>
+            <div class="spec-card"><h4>Output</h4><p>Ước số nguyên tố lớn nhất của N hoặc -1.</p></div>
+          </div>
+          <div class="spec-card"><h4>Ràng buộc &amp; Giới hạn</h4><ul><li>|N| ≤ 10<sup>9</sup>.</li></ul></div>
+          <div class="io-grid">
+            <div class="io-box"><div class="io-label">Ví dụ Input</div><pre>28</pre></div>
+            <div class="io-box"><div class="io-label">Ví dụ Output</div><pre>7</pre></div>
+          </div>`
+        },
+        {
+          id: "b2", name: "B2", max: 2.0,
+          body: `<div class="prob-head">
+            <div class="prob-kicker">Đề 03 • Nâng cao • Bài 2</div>
+            <h3 class="prob-title">Tổng đoạn con liên tiếp lớn nhất</h3>
+            <div class="prob-meta-badges">
+              <span class="meta-chip">2.0 điểm</span>
+              <span class="meta-chip">Time limit: 1.0s</span>
+              <span class="meta-chip">Memory: 256MB</span>
+            </div>
+          </div>
+          <p class="prob-desc">Cho mảng A gồm N số nguyên. Tìm tổng lớn nhất của một đoạn con liên tiếp không rỗng.</p>
+          <div class="spec-grid">
+            <div class="spec-card"><h4>Input</h4><p>Dòng 1 chứa N. Dòng 2 chứa N số nguyên.</p></div>
+            <div class="spec-card"><h4>Output</h4><p>Một số nguyên duy nhất là tổng lớn nhất.</p></div>
+          </div>
+          <div class="spec-card"><h4>Ràng buộc &amp; Giới hạn</h4><ul><li>1 ≤ N ≤ 10<sup>5</sup>.</li><li>-10<sup>9</sup> ≤ A<sub>i</sub> ≤ 10<sup>9</sup>.</li></ul></div>
+          <div class="io-grid">
+            <div class="io-box"><div class="io-label">Ví dụ Input</div><pre>5\\n-2 1 -3 4 -1</pre></div>
+            <div class="io-box"><div class="io-label">Ví dụ Output</div><pre>4</pre></div>
+          </div>`
+        },
+        {
+          id: "b3", name: "B3", max: 2.0,
+          body: `<div class="prob-head">
+            <div class="prob-kicker">Đề 03 • Nâng cao • Bài 3</div>
+            <h3 class="prob-title">Ma trận chuyển vị</h3>
+            <div class="prob-meta-badges">
+              <span class="meta-chip">2.0 điểm</span>
+              <span class="meta-chip">Time limit: 1.0s</span>
+              <span class="meta-chip">Memory: 256MB</span>
+            </div>
+          </div>
+          <p class="prob-desc">Cho ma trận A kích thước R × C. In ra ma trận chuyển vị A<sup>T</sup> kích thước C × R.</p>
+          <div class="spec-grid">
+            <div class="spec-card"><h4>Input</h4><p>Dòng 1 chứa R và C. R dòng tiếp theo, mỗi dòng C số nguyên.</p></div>
+            <div class="spec-card"><h4>Output</h4><p>C dòng, mỗi dòng R số nguyên.</p></div>
+          </div>
+          <div class="spec-card"><h4>Ràng buộc &amp; Giới hạn</h4><ul><li>1 ≤ R, C ≤ 100.</li><li>-10<sup>4</sup> ≤ A<sub>i,j</sub> ≤ 10<sup>4</sup>.</li></ul></div>
+          <div class="io-grid">
+            <div class="io-box"><div class="io-label">Ví dụ Input</div><pre>2 3\\n1 2 3\\n4 5 6</pre></div>
+            <div class="io-box"><div class="io-label">Ví dụ Output</div><pre>1 4\\n2 5\\n3 6</pre></div>
+          </div>`
+        },
+        {
+          id: "b4", name: "B4", max: 2.0,
+          body: `<div class="prob-head">
+            <div class="prob-kicker">Đề 03 • Nâng cao • Bài 4</div>
+            <h3 class="prob-title">Tần suất ký tự theo thứ tự ASCII</h3>
+            <div class="prob-meta-badges">
+              <span class="meta-chip">2.0 điểm</span>
+              <span class="meta-chip">Time limit: 1.0s</span>
+              <span class="meta-chip">Memory: 256MB</span>
+            </div>
+          </div>
+          <p class="prob-desc">Cho xâu S. Bỏ qua toàn bộ dấu cách, đếm tần suất từng ký tự và in theo thứ tự tăng dần mã ASCII.</p>
+          <div class="spec-grid">
+            <div class="spec-card"><h4>Input</h4><p>Một dòng duy nhất chứa xâu S.</p></div>
+            <div class="spec-card"><h4>Output</h4><p>Mỗi ký tự xuất hiện in 1 dòng theo dạng <code>ch: count</code>.</p></div>
+          </div>
+          <div class="spec-card"><h4>Ràng buộc &amp; Giới hạn</h4><ul><li>Độ dài S ≤ 10<sup>5</sup>.</li></ul></div>
+          <div class="io-grid">
+            <div class="io-box"><div class="io-label">Ví dụ Input</div><pre>aabbbc</pre></div>
+            <div class="io-box"><div class="io-label">Ví dụ Output</div><pre>a: 2\\nb: 3\\nc: 1</pre></div>
+          </div>`
+        },
+        {
+          id: "b5", name: "B5", max: 2.0,
+          body: `<div class="prob-head">
+            <div class="prob-kicker">Đề 03 • Nâng cao • Bài 5</div>
+            <h3 class="prob-title">Thống kê xếp loại điểm</h3>
+            <div class="prob-meta-badges">
+              <span class="meta-chip">2.0 điểm</span>
+              <span class="meta-chip">Time limit: 1.0s</span>
+              <span class="meta-chip">Memory: 256MB</span>
+            </div>
+          </div>
+          <p class="prob-desc">Cho danh sách điểm TB của N sinh viên. Thống kê số lượng theo 4 mức: GIOI (≥ 8.0), KHA (6.5–7.9), TRUNG BINH (5.0–6.4), YEU (&lt; 5.0).</p>
+          <div class="spec-grid">
+            <div class="spec-card"><h4>Input</h4><p>Dòng 1 chứa N. Dòng 2 chứa N số thực điểm TB.</p></div>
+            <div class="spec-card"><h4>Output</h4><p>4 dòng theo đúng thứ tự: <code>GIOI</code>, <code>KHA</code>, <code>TRUNG BINH</code>, <code>YEU</code>.</p></div>
+          </div>
+          <div class="spec-card"><h4>Ràng buộc &amp; Giới hạn</h4><ul><li>1 ≤ N ≤ 1000.</li><li>0.0 ≤ điểm ≤ 10.0.</li></ul></div>
+          <div class="io-grid">
+            <div class="io-box"><div class="io-label">Ví dụ Input</div><pre>4\\n8.5 7.0 5.5 4.0</pre></div>
+            <div class="io-box"><div class="io-label">Ví dụ Output</div><pre>GIOI: 1\\nKHA: 1\\nTRUNG BINH: 1\\nYEU: 1</pre></div>
+          </div>`
+        }
+      ]
+    };
+    function getProblems(examId) { return EXAM_PROBLEMS[examId] || EXAM_PROBLEMS.exam_01; }
+
+    let activeExam = null, activeProbIdx = 0, timerSec = null, paused = false, timerInterval = null;
+    const state = {};
+
+    function getExamState(examId) {
+      if (!state[examId]) {
+        state[examId] = {
+          codes: Object.fromEntries(getProblems(examId).map(p => [p.id, localStorage.getItem(`code_${examId}_${p.id}`) || ""])),
+          scores: Object.fromEntries(getProblems(examId).map(p => [p.id, { score: 0, status: "Chưa nộp", status_label: "Chưa nộp", details: [] }]))
+        };
+      }
+      return state[examId];
+    }
+
+    function getBestScores() { return JSON.parse(localStorage.getItem("ptit_best_scores") || "{}"); }
+    function saveBestScore(examId, total) {
+      const best = getBestScores();
+      if (!best[examId] || total > best[examId]) best[examId] = total;
+      localStorage.setItem("ptit_best_scores", JSON.stringify(best));
+    }
+
+    function renderExams() {
+      const best = getBestScores();
+      const keys = Object.keys(best).filter(k => best[k] > 0);
+      document.getElementById("statDone").textContent = `${keys.length} / ${EXAMS.length}`;
+      document.getElementById("statBest").textContent = `${(keys.length ? Math.max(...keys.map(k => best[k])) : 0).toFixed(2)} / 10.00`;
+      document.getElementById("examsGrid").innerHTML = EXAMS.map(ex => `
+        <div class="exam-card">
+          <div><span class="badge">${ex.badge}</span></div>
+          <h3>${ex.title}</h3>
+          <p>${ex.desc}</p>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <label style="font-size:13px;color:var(--muted);">Thời gian:</label>
+            <select id="time_${ex.id}">
+              <option value="30" ${ex.defaultMin===30?"selected":""}>30 phút</option>
+              <option value="45" ${ex.defaultMin===45?"selected":""}>45 phút</option>
+              <option value="60" ${ex.defaultMin===60?"selected":""}>60 phút</option>
+              <option value="90" ${ex.defaultMin===90?"selected":""}>90 phút</option>
+              <option value="0">Không giới hạn</option>
+            </select>
+          </div>
+          <div class="exam-footer">
+            <span style="font-size:13px;color:var(--muted);">Kỷ lục: <b style="color:var(--green);">${(best[ex.id]||0).toFixed(2)}</b> / 10.00</span>
+            <button class="btn-blue" onclick="startExam('${ex.id}')">Bắt đầu làm bài</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function startExam(examId) {
+      activeExam = EXAMS.find(e => e.id === examId); activeProbIdx = 0;
+      const mins = parseInt(document.getElementById(`time_${examId}`).value, 10);
+      clearInterval(timerInterval); paused = false;
+      document.getElementById("pauseBtn").textContent = "Tạm dừng";
+      const wrap = document.getElementById("timerWrap");
+      if (mins > 0) {
+        timerSec = mins * 60; wrap.classList.remove("hidden"); updateTimerUI();
+        timerInterval = setInterval(() => { if (!paused && timerSec > 0) { timerSec--; updateTimerUI(); } }, 1000);
+      } else { timerSec = null; wrap.classList.add("hidden"); }
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("homeNav").classList.add("hidden");
+      document.getElementById("examView").classList.remove("hidden");
+      document.getElementById("backHomeBtn").classList.remove("hidden");
+      document.getElementById("gradeAllBtn").classList.remove("hidden");
+      document.getElementById("navTitle").textContent = activeExam.title;
+      document.getElementById("navSub").textContent = `${activeExam.badge} • 5 bài × 20 test`;
+      selectProb(0); renderScoreTable();
+    }
+
+    function showHome() {
+      saveCurrentCode(); clearInterval(timerInterval);
+      document.getElementById("examView").classList.add("hidden");
+      document.getElementById("backHomeBtn").classList.add("hidden");
+      document.getElementById("gradeAllBtn").classList.add("hidden");
+      document.getElementById("timerWrap").classList.add("hidden");
+      document.getElementById("homeView").classList.remove("hidden");
+      document.getElementById("homeNav").classList.remove("hidden");
+      document.getElementById("navTitle").textContent = "PTIT C/C++ Mock Exam Hub";
+      document.getElementById("navSub").textContent = "Hệ thống thi thử & chấm tự động 20 test/bài";
+      renderExams();
+    }
+
+    function togglePause() { paused = !paused; document.getElementById("pauseBtn").textContent = paused ? "Tiếp tục" : "Tạm dừng"; }
+    function updateTimerUI() { document.getElementById("timerText").textContent = `${String(Math.floor(timerSec/60)).padStart(2,"0")}:${String(timerSec%60).padStart(2,"0")}`; }
+
+    function saveCurrentCode() {
+      if (!activeExam) return;
+      const st = getExamState(activeExam.id); const p = getProblems(activeExam.id)[activeProbIdx];
+      const val = document.getElementById("codeEditor").value;
+      st.codes[p.id] = val; localStorage.setItem(`code_${activeExam.id}_${p.id}`, val);
+    }
+
+    function handleFileUpload(ev) {
+      const file = ev.target.files?.[0]; if (!file) return;
+      const isCpp = /\.(cpp|cc|cxx)$/i.test(file.name);
+      document.getElementById("langSelect").value = isCpp ? "cpp" : "c";
+      updateFileName();
+      const reader = new FileReader();
+      reader.onload = () => { document.getElementById("codeEditor").value = reader.result; syncEditor(); saveCurrentCode(); };
+      reader.readAsText(file, "utf-8"); ev.target.value = "";
+    }
+
+    function selectProb(idx) {
+      saveCurrentCode(); activeProbIdx = idx;
+      const st = getExamState(activeExam.id); const p = getProblems(activeExam.id)[idx];
+      document.getElementById("probTabs").innerHTML = getProblems(activeExam.id).map((item, i) => `<button class="prob-tab ${i===idx?'active':''}" onclick="selectProb(${i})">${item.name}</button>`).join("");
+      const probBox = document.getElementById("probContent");
+      probBox.innerHTML = p.body;
+      probBox.querySelectorAll("pre").forEach(el => {
+        el.textContent = el.textContent.replace(/\\n/g, "\n");
+      });
+      document.getElementById("codeEditor").value = st.codes[p.id];
+      updateFileName(); syncEditor(); renderDetails(st.scores[p.id]);
+    }
+
+    function updateFileName() { document.getElementById("fileName").textContent = `b${activeProbIdx + 1}.${document.getElementById("langSelect").value === "cpp" ? "cpp" : "c"}`; }
+    function resetCode() { document.getElementById("codeEditor").value = ""; syncEditor(); saveCurrentCode(); }
+    function syncEditor() {
+      const lines = document.getElementById("codeEditor").value.split("\n").length;
+      document.getElementById("lineNums").innerHTML = Array.from({length: lines}, (_, i) => i + 1).join("<br>");
+    }
+    function syncScroll() { document.getElementById("lineNums").scrollTop = document.getElementById("codeEditor").scrollTop; }
+
+    function renderScoreTable() {
+      const st = getExamState(activeExam.id); let total = 0;
+      document.getElementById("scoreRows").innerHTML = getProblems(activeExam.id).map((p, i) => {
+        const s = st.scores[p.id]; total += s.score;
+        return `<tr><td>Bài ${i+1}</td><td class="st-${s.status}">${s.status_label || s.status}</td><td>${s.score.toFixed(2)} / ${p.max.toFixed(2)}</td></tr>`;
+      }).join("");
+      document.getElementById("examTotalScore").textContent = `Tổng điểm: ${total.toFixed(2)} / 10.00`;
+      saveBestScore(activeExam.id, total);
+    }
+
+    function renderDetails(res) {
+      const el = document.getElementById("testDetails");
+      if (!res || (!res.details?.length && !res.compile_error)) { el.innerHTML = ""; return; }
+      let html = res.compile_error ? `<pre class="ce">${res.compile_error}</pre>` : "";
+      if (res.details?.length) {
+        html += `<div class="test-grid">` + res.details.map(d => `<div class="test-box"><div>${d.test}</div><div class="st-${d.verdict}">${d.verdict}</div><div>${d.time_ms} ms</div></div>`).join("") + `</div>`;
+      }
+      el.innerHTML = html;
+    }
+
+    async function checkEngine() {
+      const dot = document.getElementById("engineDot"), txt = document.getElementById("engineText");
+      try {
+        const r = await fetch(`${JUDGE_URL}/health`, { cache: "no-store" });
+        if (r.ok) { dot.classList.add("ok"); txt.textContent = "Local Judge sẵn sàng"; return true; }
+      } catch (e) {}
+      dot.classList.remove("ok"); txt.textContent = "Chưa bật Local Judge (python local_judge.py)"; return false;
+    }
+
+    async function gradeCurrent() {
+      saveCurrentCode();
+      if (!(await checkEngine())) return alert("Hãy chạy `python local_judge.py` trong thư mục `local_judge_pack_v6`.");
+      const st = getExamState(activeExam.id), p = getProblems(activeExam.id)[activeProbIdx];
+      const lang = document.getElementById("langSelect").value;
+      const btn = document.getElementById("submitBtn"); btn.disabled = true; btn.textContent = "Đang chấm...";
+      try {
+        const r = await fetch(`${JUDGE_URL}/grade`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ exam: activeExam.id, problem: p.id, code: st.codes[p.id], lang, max_score: p.max }) });
+        const data = await r.json(); st.scores[p.id] = data; renderScoreTable(); renderDetails(data);
+      } finally { btn.disabled = false; btn.textContent = "Nộp bài & Chấm tự động"; }
+    }
+
+    async function gradeAll() {
+      saveCurrentCode();
+      if (!(await checkEngine())) return alert("Hãy chạy `python local_judge.py` trong thư mục `local_judge_pack_v6`.");
+      const st = getExamState(activeExam.id), lang = document.getElementById("langSelect").value;
+      const submissions = getProblems(activeExam.id).map(p => ({ problem: p.id, code: st.codes[p.id], lang, max_score: p.max }));
+      const r = await fetch(`${JUDGE_URL}/grade`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ exam: activeExam.id, submissions }) });
+      const data = await r.json();
+      (data.results || []).forEach(res => { st.scores[res.problem] = res; });
+      renderScoreTable(); renderDetails(st.scores[getProblems(activeExam.id)[activeProbIdx].id]);
+    }
+
+    renderExams(); checkEngine();
+  </script>
+</body>
+</html>
