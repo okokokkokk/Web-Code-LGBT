@@ -106,7 +106,7 @@ class JudgeHandler(BaseHTTPRequestHandler):
         self._send_json(200, {"ok": True})
 
     def do_GET(self):
-        if self.path == "/health":
+        if self.path in ("/", "/health"):
             self._send_json(200, {"status": "ok", "engine": "local_judge_v6"})
         else:
             self._send_json(404, {"error": "Not found"})
@@ -141,8 +141,9 @@ class JudgeHandler(BaseHTTPRequestHandler):
         pass
 
 if __name__ == "__main__":
-    host, port = "127.0.0.1", 8765
-    print(f"Local Judge v4 running at http://{host}:{port}")
+    host = "0.0.0.0"
+    port = int(os.environ.get("PORT", "8765"))
+    print(f"Judge running at http://{host}:{port}")
     server = ThreadingHTTPServer((host, port), JudgeHandler)
     try:
         server.serve_forever()
